@@ -11,9 +11,14 @@ def sustituye_palabras(texto: str, diccionario: dict[str, str]) -> str:
     Devuelve:
         Texto resultante de las sustituciones.
     """
-    # TODO: Implementar la función
-    pass
-
+    palabras = texto.split()
+    res = []
+    for palabra in palabras:
+        if palabra in diccionario:
+            res.append(diccionario[palabra])
+        else:
+            res.append(palabra)
+    return " ".join(res)
 
 def indexa_por_iniciales(texto: str) -> dict[str, set[str]]:
     """
@@ -28,8 +33,9 @@ def indexa_por_iniciales(texto: str) -> dict[str, set[str]]:
          que comienzan por dicha inicial.
     
     """
-    # TODO: Implementar la función
-    pass
+    res = {}
+    for palabra in texto.lower().split():
+        
 
 def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     """
