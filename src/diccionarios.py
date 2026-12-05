@@ -35,6 +35,12 @@ def indexa_por_iniciales(texto: str) -> dict[str, set[str]]:
     """
     res = {}
     for palabra in texto.lower().split():
+        clave = palabra[0]
+        if clave not in res:
+            res[palabra[0]] = set() 
+        else:
+            res[palabra[0]].add(palabra) 
+    return res
         
 
 def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
@@ -51,9 +57,16 @@ def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     Devuelve:
         Diccionario que asocia a cada bigrama su frecuencia normalizada en el texto.
     """
-    # TODO: Implementar la función
-    pass
-
+    res = [] #hay que hacer un COunter, añadimos en una lista todos los bigramas y luego vemos las veces que aparecen
+    texto = texto.lower()
+    for c1, c2 in zip(texto, texto[1:]): 
+        if c1.isalpha() and c2.isalpha():
+            res.append(c1 + c2)
+    contador = Counter(res)
+    freq = {}
+    for bigrama, frecuencia in contador.items():
+        freq[bigrama] = frecuencia / len(res)
+    return freq
 
 def calcula_distancia_media_frecuencias(freq1: dict[str, float], freq2: dict[str, float]) -> float:
     """
@@ -67,8 +80,15 @@ def calcula_distancia_media_frecuencias(freq1: dict[str, float], freq2: dict[str
     Devuelve:
         Distancia media entre los dos vectores de frecuencias, o 0.0 si ambos diccionarios están vacíos.
     """
-    # TODO: Implementar la función
-    pass
+    if len(freq1) == 0 or len(freq2) == 0:
+        return 0
+    
+    todos_bigramas= set(freq1).union(set(freq2)) #solo se guardan las claves
+    sum = 0
+    for bigrama in todos_bigramas:
+        sum += abs(freq1.get(bigrama,0) - freq2.get(bigrama, 0))
+    media = sum / len(todos_bigramas)
+    return media
 
 def identifica_idioma(textos_ejemplo: dict[str, str], texto_a_identificar: str) -> str:
     """
@@ -82,9 +102,14 @@ def identifica_idioma(textos_ejemplo: dict[str, str], texto_a_identificar: str) 
     Devuelve:
         El idioma identificado del texto.
     """
-    # TODO: Implementar la función
-    pass
+    res = []
+    dicc_frecuencias = construye_frecuencias_bigramas(texto_a_identificar)
+    for idioma, texto in textos_ejemplo.items():
+        dicc_idioma = construye_frecuencias_bigramas(texto)
+        distancia = calcula_distancia_media_frecuencias(dicc_frecuencias, dicc_idioma)
+        res.append((distancia, idioma))
 
-
+    frecuencia_minima = min(res)
+    return frecuencia_minima[1]
 
 
